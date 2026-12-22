@@ -1,0 +1,293 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-galaxy-navy: #062b66;
+  --color-galaxy-navy-deep: #041d47;
+  --color-galaxy-blue: #1d4ed8;
+  --color-galaxy-sky: #2563eb;
+  --color-galaxy-ice: #eef4fb;
+  --color-galaxy-red: #e31e24;
+  --color-galaxy-red-soft: #ff474d;
+  --color-canvas: #f8fafc;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: #0b1b3b;
+  }
+
+  body {
+    overflow-x: clip;
+    min-height: 100vh;
+    background-color: var(--color-canvas);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #062b66 0%, #2563eb 70%, #e31e24 100%);
+  border-radius: 9999px;
+  border: 2px solid #f1f5f9;
+}
+
+/* Liquid Glass Design System */
+.liquid-glass {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.78) 0%,
+    rgba(241, 246, 255, 0.56) 100%
+  );
+  backdrop-filter: blur(22px) saturate(185%);
+  -webkit-backdrop-filter: blur(22px) saturate(185%);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  box-shadow:
+    0 14px 36px -14px rgba(6, 43, 102, 0.14),
+    0 2px 6px -1px rgba(6, 43, 102, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(29, 78, 216, 0.06);
+}
+
+.liquid-glass-strong {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.9) 0%,
+    rgba(238, 244, 251, 0.76) 100%
+  );
+  backdrop-filter: blur(26px) saturate(200%);
+  -webkit-backdrop-filter: blur(26px) saturate(200%);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  box-shadow:
+    0 20px 48px -16px rgba(6, 43, 102, 0.18),
+    0 4px 12px -4px rgba(6, 43, 102, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    inset 0 -1px 0 rgba(29, 78, 216, 0.08);
+}
+
+.liquid-glass-pill {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.88) 0%,
+    rgba(241, 246, 255, 0.68) 100%
+  );
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 6px 20px -6px rgba(6, 43, 102, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.98);
+}
+
+.liquid-glass-dark {
+  background: linear-gradient(
+    135deg,
+    rgba(6, 43, 102, 0.68) 0%,
+    rgba(10, 56, 128, 0.48) 100%
+  );
+  backdrop-filter: blur(20px) saturate(170%);
+  -webkit-backdrop-filter: blur(20px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow:
+    0 18px 40px -16px rgba(4, 29, 71, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+/* Attention-stealing MagicBookButton specular animation */
+@property --magic-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes magic-rotate {
+  0% {
+    --magic-angle: 0deg;
+  }
+  100% {
+    --magic-angle: 360deg;
+  }
+}
+
+@keyframes magic-spin-fallback {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes magic-shimmer {
+  0% {
+    transform: translateX(-140%) skewX(-22deg);
+  }
+  45%,
+  100% {
+    transform: translateX(260%) skewX(-22deg);
+  }
+}
+
+@keyframes red-dot-ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  70%,
+  100% {
+    transform: scale(2.35);
+    opacity: 0;
+  }
+}
+
+.magic-btn-ring {
+  position: relative;
+  padding: 2px;
+  border-radius: 9999px;
+  background: conic-gradient(
+    from var(--magic-angle),
+    #1d4ed8 0deg,
+    #60a5fa 65deg,
+    #ffffff 115deg,
+    #e31e24 185deg,
+    #ff6b6f 235deg,
+    #062b66 300deg,
+    #1d4ed8 360deg
+  );
+  animation: magic-rotate 3.4s linear infinite;
+  box-shadow:
+    0 10px 26px -8px rgba(29, 78, 216, 0.45),
+    0 4px 14px -6px rgba(227, 30, 36, 0.35);
+  transition: box-shadow 0.3s ease;
+}
+
+.magic-btn-ring:hover {
+  animation-duration: 1.6s;
+  box-shadow:
+    0 14px 32px -6px rgba(29, 78, 216, 0.58),
+    0 6px 20px -4px rgba(227, 30, 36, 0.48);
+}
+
+.magic-btn-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 48%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.32) 50%,
+    transparent 100%
+  );
+  animation: magic-shimmer 3.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.magic-dot-ping {
+  animation: red-dot-ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+/* Custom Swiper 3D Coverflow Refinement */
+.galaxy-swiper {
+  padding-top: 28px !important;
+  padding-bottom: 56px !important;
+  overflow: visible !important;
+}
+
+.galaxy-swiper .swiper-slide {
+  width: min(88vw, 430px);
+  height: auto;
+  transition: opacity 0.45s ease, filter 0.45s ease, transform 0.45s ease;
+  opacity: 0.26;
+  filter: saturate(0.75);
+}
+
+.galaxy-swiper .swiper-slide-prev,
+.galaxy-swiper .swiper-slide-next {
+  opacity: 0.72;
+  filter: saturate(0.92);
+  z-index: 10;
+}
+
+.galaxy-swiper .swiper-slide-active {
+  opacity: 1;
+  filter: saturate(1.05);
+  z-index: 20;
+}
+
+.galaxy-swiper .review-card {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.96) 0%,
+    rgba(241, 246, 255, 0.9) 100%
+  );
+}
+
+.galaxy-swiper .swiper-slide-active .review-card {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(238, 244, 251, 0.85) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.96);
+  box-shadow:
+    0 28px 60px -20px rgba(6, 43, 102, 0.22),
+    0 0 0 1px rgba(29, 78, 216, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+.galaxy-swiper .swiper-slide-active .review-accent-bar {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+.galaxy-swiper .swiper-pagination-bullets {
+  bottom: 8px !important;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+.galaxy-swiper .swiper-pagination-bullet {
+  width: 10px;
+  height: 10px;
+  margin: 0 !important;
+  border-radius: 9999px;
+  background: rgba(6, 43, 102, 0.22);
+  opacity: 1;
+  transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.galaxy-swiper .swiper-pagination-bullet-active {
+  width: 34px;
+  background: linear-gradient(90deg, #062b66 0%, #2563eb 65%, #e31e24 100%);
+  box-shadow: 0 3px 10px -2px rgba(29, 78, 216, 0.45);
+}
+
+/* Subtle architectural grid background texture */
+.arch-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(6, 43, 102, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(6, 43, 102, 0.04) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
